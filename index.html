@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aufgaben</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="grid-container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <h1 class="logo">aufgaben<span class="accent">.</span></h1>
+        <p class="tagline">Task management with clarity and precision</p>
+      </div>
+      <div class="header-metrics">
+        <div class="metric">
+          <span class="metric-number" id="totalTasks">0</span>
+          <span class="metric-label">Total</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number" id="completedTasks">0</span>
+          <span class="metric-label">Erledigt</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number" id="pendingTasks">0</span>
+          <span class="metric-label">Offen</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number" id="overdueCount">0</span>
+          <span class="metric-label overdue">Überfällig</span>
+        </div>
+        <div class="metric">
+          <div class="progress-indicator">
+            <svg width="40" height="40" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="18" fill="none" stroke="#e0e0e0" stroke-width="2" />
+              <circle cx="20" cy="20" r="18" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="113.1"
+                stroke-dashoffset="113.1" stroke-linecap="round" id="progressCircle" transform="rotate(-90 20 20)" />
+            </svg>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- INPUT MODULE -->
+    <section class="input-module">
+      <div class="input-grid">
+        <div class="input-field full-width">
+          <label for="taskInput" class="field-label">New Task</label>
+          <input type="text" id="taskInput" placeholder="What needs to be accomplished?" autocomplete="off">
+        </div>
+        <div class="input-field">
+          <label for="prioritySelect" class="field-label">Priority</label>
+          <select id="prioritySelect">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </div>
+        <div class="input-field">
+          <label for="categorySelect" class="field-label">Category</label>
+          <select id="categorySelect">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="health">Health</option>
+            <option value="learning">Learning</option>
+            <option value="finance">Finance</option>
+          </select>
+        </div>
+        <div class="input-field">
+          <label for="projectSelect" class="field-label">Project</label>
+          <select id="projectSelect">
+            <option value="none">None</option>
+            <option value="alpha">Project Alpha</option>
+            <option value="beta">Project Beta</option>
+            <option value="gamma">Project Gamma</option>
+          </select>
+        </div>
+        <div class="input-field">
+          <label for="dueDateInput" class="field-label">Due Date</label>
+          <input type="date" id="dueDateInput">
+        </div>
+        <div class="input-field">
+          <label for="estimatedTime" class="field-label">Est. Time (min)</label>
+          <input type="number" id="estimatedTime" min="1" max="480" placeholder="30" value="30">
+        </div>
+        <div class="input-field">
+          <label for="tagsInput" class="field-label">Tags</label>
+          <input type="text" id="tagsInput" placeholder="comma, separated">
+        </div>
+        <div class="input-field button-field">
+          <button id="addTaskBtn" class="primary-btn">Add Task</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLBAR -->
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="urgent">Urgent</button>
+          <button class="filter-btn" data-filter="today">Due Today</button>
+          <button class="filter-btn" data-filter="overdue">Overdue</button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16">
+            <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="11.5" y1="11.5" x2="15" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search tasks..." autocomplete="off">
+        </div>
+        <div class="sort-group">
+          <select id="sortSelect">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="priority">Priority</option>
+            <option value="alpha">Alphabetical</option>
+            <option value="due">Due Date</option>
+          </select>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" title="Grid View">
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <rect x="1" y="1" width="6" height="6" fill="currentColor" />
+              <rect x="9" y="1" width="6" height="6" fill="currentColor" />
+              <rect x="1" y="9" width="6" height="6" fill="currentColor" />
+              <rect x="9" y="9" width="6" height="6" fill="currentColor" />
+            </svg>
+          </button>
+          <button class="view-btn" data-view="list" title="List View">
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <rect x="1" y="2" width="14" height="3" fill="currentColor" />
+              <rect x="1" y="7" width="14" height="3" fill="currentColor" />
+              <rect x="1" y="12" width="14" height="3" fill="currentColor" />
+            </svg>
+          </button>
+          <button class="view-btn" data-view="kanban" title="Kanban View">
+            <svg width="16" height="16" viewBox="0 0 16 16">
+              <rect x="1" y="1" width="4" height="14" fill="currentColor" />
+              <rect x="6" y="4" width="4" height="11" fill="currentColor" />
+              <rect x="11" y="2" width="4" height="13" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- GRID VIEW -->
+      <div id="gridView" class="task-grid">
+        <!-- Tasks render here -->
+      </div>
+
+      <!-- LIST VIEW -->
+      <div id="listView" class="task-list hidden">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th width="5%"></th>
+              <th width="35%">Task</th>
+              <th width="10%">Priority</th>
+              <th width="10%">Category</th>
+              <th width="10%">Project</th>
+              <th width="12%">Due Date</th>
+              <th width="8%">Est.</th>
+              <th width="10%">Tags</th>
+              <th width="5%"></th>
+            </tr>
+          </thead>
+          <tbody id="listTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <!-- KANBAN VIEW -->
+      <div id="kanbanView" class="kanban-board hidden">
+        <div class="kanban-column" data-status="todo">
+          <div class="kanban-header">To Do</div>
+          <div class="kanban-items" id="kanbanTodo"></div>
+        </div>
+        <div class="kanban-column" data-status="in-progress">
+          <div class="kanban-header">In Progress</div>
+          <div class="kanban-items" id="kanbanInProgress"></div>
+        </div>
+        <div class="kanban-column" data-status="done">
+          <div class="kanban-header">Done</div>
+          <div class="kanban-items" id="kanbanDone"></div>
+        </div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-content">
+          <div class="empty-icon">□</div>
+          <h2>No Tasks</h2>
+          <p>Begin by adding a task above</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM TOOLBAR -->
+    <section class="bottom-toolbar">
+      <div class="batch-actions">
+        <button id="selectAllBtn" class="text-btn">Select All</button>
+        <button id="deselectAllBtn" class="text-btn">Deselect</button>
+        <span class="separator">|</span>
+        <button id="batchCompleteBtn" class="text-btn">Complete Selected</button>
+        <button id="batchDeleteBtn" class="text-btn danger">Delete Selected</button>
+      </div>
+      <div class="global-actions">
+        <button id="exportBtn" class="text-btn">Export JSON</button>
+        <button id="exportCSVBtn" class="text-btn">Export CSV</button>
+        <button id="importBtn" class="text-btn">Import</button>
+        <input type="file" id="importFile" accept=".json" style="display:none">
+        <span class="separator">|</span>
+        <button id="clearCompletedBtn" class="text-btn">Clear Completed</button>
+        <button id="archiveDoneBtn" class="text-btn">Archive Done</button>
+      </div>
+    </section>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
